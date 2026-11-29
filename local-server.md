@@ -42,8 +42,6 @@ ipconfig on the Haupttisch showed IPv4 192.168.x.125, mask 255.255.255.0, and Wi
 
 The scale PC address seen earlier was 192.168.x.227. The router was 192.168.x.254.
 
-The server address 192.168.x.10 above is 192.168.35.10. The router 192.168.x.254 is 192.168.35.254. Confirmed at 2. Letzi Cup on 29 Nov 2026. See [Client PC on the SET LAN](local-server.md?id=client-pc-on-the-set-lan).
-
 ## Scale PC test
 
 The Test connection that succeeded used Server 192.168.x.10, port 27000, database 2026bernercup, and user root. Do not click Connect until Test connection succeeds.
@@ -78,20 +76,20 @@ The full steps are on [Open a SET database backup](open-sql-backup.md).
 
 Confirmed at 2. Letzi Cup on 29 Nov 2026.
 
-A client PC on DHCP showed IPv4 172.16.1.102 under Windows Settings. The network name was "Nicht identifiziertes Netzwerk". Ping to the SET server 192.168.35.10 failed with "Allgemeiner Fehler" and 100% loss. 172.16.1.102 is on a different network than the SET LAN.
+A client PC on DHCP showed IPv4 172.16.x.102 under Windows Settings. The network name was "Nicht identifiziertes Netzwerk". Ping to the SET server 192.168.x.10 failed with "Allgemeiner Fehler" and 100% loss. 172.16.x.102 is on a different network than the SET LAN.
 
 The static IPv4 that worked was entered via "IP-Einstellungen Bearbeiten". The dropdown was "Manuell". "IPv4" was "Ein".
 
-- "IP-Adresse": 192.168.35.100
+- "IP-Adresse": 192.168.x.100
 - "Subnetzpräfixlänge": 24
-- "Gateway": 192.168.35.254
+- "Gateway": 192.168.x.254
 - "Bevorzugter DNS" and "Alternativer DNS" were left empty
 
-Then "Speichern". ping 192.168.35.10 succeeded (1 to 2 ms, 0% loss).
+Then "Speichern". ping 192.168.x.10 succeeded (1 to 2 ms, 0% loss).
 
 On Windows 10/11 the field is labelled "Subnetzpräfixlänge", not "Subnetzmaske". Enter 24. Do not enter 255.255.255.0 in that field. The equivalent mask is 255.255.255.0.
 
-This is the same LAN as at 7. Berner Cup 2026. The server is 192.168.35.10. The router/gateway is 192.168.35.254.
+This is the same LAN as at 7. Berner Cup 2026. The server is 192.168.x.10. The router/gateway is 192.168.x.254.
 
 "Nicht identifiziertes Netzwerk" can stay. It is normal on this LAN without internet. It does not block SET once ping works.
 
@@ -99,14 +97,14 @@ This is the same LAN as at 7. Berner Cup 2026. The server is 192.168.35.10. The 
 
 Confirmed at 2. Letzi Cup on 29 Nov 2026.
 
-At 2. Letzi Cup the other client PCs used Database Type "H2 - Integrated DB Server". At 7. Berner Cup 2026 the setting was "MYSQL - External DB Server", server 192.168.35.10, port 27000. Keep both. Copy Database Type from a PC that is already connected. Do not switch a live event to the other type.
+At 2. Letzi Cup the other client PCs used Database Type "H2 - Integrated DB Server". At 7. Berner Cup 2026 the setting was "MYSQL - External DB Server", server 192.168.x.10, port 27000. Keep both. Copy Database Type from a PC that is already connected. Do not switch a live event to the other type.
 
 The connection radio is "Use local / network database". Do not use "Import Database-Backup from SQL file" or "Remote Import" just to join the other PCs.
 
-This check from the client 192.168.35.100 succeeded in PowerShell. H2 listens on 9092.
+This check from the client 192.168.x.100 succeeded in PowerShell. H2 listens on 9092.
 
 ```
-Test-NetConnection 192.168.35.10 -Port 9092
+Test-NetConnection 192.168.x.10 -Port 9092
 ```
 
 TcpTestSucceeded : True.
@@ -118,7 +116,7 @@ Broken Connection Settings produced:
 The fields were:
 
 - Database Type: "H2 - Integrated DB Server"
-- Database: 192.168.35.10
+- Database: 192.168.x.10
 - Server: letzicup2
 - Port: 3306, greyed out. SET does not allow changing it on H2.
 
@@ -128,9 +126,9 @@ The fields that worked:
 
 - Database Type: "H2 - Integrated DB Server". Leave it.
 - Database: letzicup2
-- Server: 192.168.35.10
+- Server: 192.168.x.10
 - Port: leave the grey field alone. H2 uses 9092.
 
-Then "Test connection". The connection succeeded.
+The client then connected.
 
-letzicup2 is the H2 database name used at this event. It is not a value to copy blindly next time. Next event, copy the Database name from a working PC. Server is the IPv4 of the PC that runs the H2 server. At this event that address was 192.168.35.10.
+letzicup2 is the H2 database name used at this event. It is not a value to copy blindly next time. Next event, copy the Database name from a working PC. Server is the IPv4 of the PC that runs the H2 server. At this event that address was 192.168.x.10.
