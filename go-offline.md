@@ -46,7 +46,7 @@ ONLINE System / TYPE shows Kickboxing [www.sportdata.org/kickboxing]. Kickboxing
 
 ![ONLINE System / TYPE, Kickboxing](img/go-offline/01c3-online-system-type.png)
 
-Database Type offers only two values: H2 - Integrated DB Server and MYSQL - External DB Server. At the Berner Cup the venue used MYSQL - External DB Server on port 27000. See [Local server without MariaDB](local-server.md). On SET 12.2.0 build 3 (local test, 6 Oct 2026): the restored local copy uses H2 - Integrated DB Server.
+Database Type offers only two values: H2 - Integrated DB Server and MYSQL - External DB Server. At the Berner Cup the venue used MYSQL - External DB Server on port 27000. See [Local server without MariaDB](local-server.md). At 2. Letzi Cup on 29 Nov 2026 the other client PCs used H2 - Integrated DB Server. Copy Database Type from a PC that is already connected. Do not switch a live event to the other type. See [H2 on a client PC](local-server.md?id=h2-on-a-client-pc). On SET 12.2.0 build 3 (local test, 6 Oct 2026): the restored local copy uses H2 - Integrated DB Server.
 
 ![Database Type values](img/go-offline/01d-database-type.png)
 
@@ -54,7 +54,7 @@ Database holds the database name. Next to it is the "Local H2 Databases..." drop
 
 ![Database and Local H2 Databases...](img/go-offline/01c4-database-local-h2.png)
 
-On SET 12.2.0 build 3 (local test, 6 Oct 2026): Server showed localhost and Port showed 3306, greyed out with H2. These are local defaults, not a correction of the venue port 27000.
+On SET 12.2.0 build 3 (local test, 6 Oct 2026): Server showed localhost and Port showed 3306, greyed out with H2. These are local defaults, not a correction of the venue port 27000. At 2. Letzi Cup the H2 Port field was also 3306 and greyed out. SET does not allow changing it on H2. H2 still listened on 9092. See [H2 on a client PC](local-server.md?id=h2-on-a-client-pc).
 
 ![Server localhost, Port 3306 greyed out](img/go-offline/01c5-server-port.png)
 

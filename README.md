@@ -14,6 +14,8 @@ Open [index.html](index.html) for the sidebar wiki. GitHub Pages can serve this 
 - [Fixes after registration closes](fixes.md)
 - [Preparations](preparations.md)
 - [Accreditations](accreditations.md)
+- [Client PC on the SET LAN](local-server.md?id=client-pc-on-the-set-lan)
+- [H2 on a client PC](local-server.md?id=h2-on-a-client-pc)
 - [Go offline](go-offline.md)
 - [Entry and payments](entry.md)
 - [Weigh-ins](weigh-ins.md)
